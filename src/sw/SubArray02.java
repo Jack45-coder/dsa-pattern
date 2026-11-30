@@ -3,7 +3,13 @@ package sw;
 import java.util.Scanner;
 
 public class SubArray02 {
-
+    /*
+     todo
+      Problem Statement
+      Given an array of positive integers arr of size n and a positive integer target,
+      find the minimal length of a contiguous subarray whose sum is greater than or equal to target.
+      If there is no such subarray, return 0.
+     */
     static int minSubArrayLen(int[] arr, int target) {
         int n  = arr.length;
         if(n < 1) return 0;
