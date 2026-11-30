@@ -39,8 +39,8 @@ public class TripletsSmaller {
         System.out.print("Enter SUM here:");
         int t = sc.nextInt();
 
-        int pairs = tripletsPair(arr, t);
-        System.out.println("Pairs: " + pairs);
+        int trip = tripletsPair(arr, t);
+        System.out.println("triplets: " + trip);
 
         sc.close();
     }
