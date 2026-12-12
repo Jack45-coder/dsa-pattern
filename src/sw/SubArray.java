@@ -44,5 +44,6 @@ public class SubArray {
         int k = sc.nextInt();
         int res = maximumSubArray(arr, k);
         System.out.println("Maximum Sub Array: " + res);
+        sc.close();
     }
 }
