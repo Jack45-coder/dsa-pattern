@@ -42,5 +42,7 @@ public class FruitsIntoBaskets {
             fruits[i] = sc.nextInt();
         }
         System.out.println(totalFruit(fruits));
+
+        sc.close();
     }
 }
