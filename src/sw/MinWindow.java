@@ -19,17 +19,17 @@ public class MinWindow {
         Map<Character, Integer> freqMap = new HashMap<>();
 
         for(int i = 0; i < T.length(); i++) {
-            char ch = T.charAt(i);
-            freqMap.put(ch, freqMap.getOrDefault(ch, 0) + 1);
+            char c = T.charAt(i);
+            freqMap.put(c, freqMap.getOrDefault(c, 0) + 1);
         }
-        int uniqueCharCount = freqMap.size();
-        int low = 0, high = 0;
-        int startIndex = 0;
-        int minLen = Integer.MAX_VALUE;
-        int n = S.length();
 
-        while (high < n){
-            //Expansion Phase
+        int n = S.length();
+        int low = 0, high = 0;
+        int uniqueCharCount = freqMap.size();
+        int minLen = Integer.MAX_VALUE;
+        int startIdx = 0;
+
+        while(high < n){
             char ch = S.charAt(high);
             if(freqMap.containsKey(ch)){
                 freqMap.put(ch, freqMap.get(ch) - 1);
@@ -39,37 +39,28 @@ public class MinWindow {
                 }
             }
 
-            // Shrinking Phase
-            while(uniqueCharCount == 0) {
-
+            while (uniqueCharCount == 0){
                 int len = high - low + 1;
-
-                if(len < minLen) {
+                if(len < minLen){
                     minLen = len;
-                    startIndex = low;
+                    startIdx = low;
                 }
-
-                 ch = S.charAt(low);
-
-                if(freqMap.containsKey(ch)) {
+                ch =  S.charAt(low);
+                if(freqMap.containsKey(ch)){
                     freqMap.put(ch, freqMap.get(ch) + 1);
 
-                    if(freqMap.get(ch) > 0) {
+                    if(freqMap.get(ch) > 0){
                         uniqueCharCount++;
                     }
                 }
-
                 low++;
             }
             high++;
         }
-
-        if (minLen == Integer.MAX_VALUE) {
-            return "";
-        }
-
-        return S.substring(startIndex, startIndex + minLen);
+        if(minLen == Integer.MAX_VALUE) return "";
+        return S.substring(startIdx, startIdx + minLen);
     }
+
     public static void main(String[] args) {
         String S = "ADOBECODEBANC";
         String T = "ABC";
